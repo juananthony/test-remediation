@@ -1,155 +1,38 @@
 # yaml-language-server: $schema=https://dedgesecurity.io/schema.v3.json
 version: 3
 
-excluded-paths:
-  - "node_modules/"
-  - "dist/"
-  - "build/"
-
-excluded-detectors:
-  - "DWE-CODE-EVM-SO-023"
-  - "DWE-CODE-EVM-SO-024"
-
 global:
   config:
     secrets:
       enabled: true
-      excluded-paths:
-        - "node_modules/"
-        - "dist/"
-        - "build/"
     iac:
       enabled: true
-      excluded-paths:
-        - "terraform/temp/"
     dependencies:
       js:
         enabled: true
-        excluded-paths:
-          - "test/"
-          - "dist/"
-          - "build/"
-      rust:
-        enabled: true
-        excluded-paths:
-          - "target/"
-          - "deployments/"
-          - "programs/"
 
 workspace:
   - path: "."
-    name: "evm"
+    name: "main"
     env-vars:
-      - GLOBAL_REGISTRY: "https://registry.example.com"
-      - NPM_TOKEN: "${NPM_REGISTRY_TOKEN}"
-      - SSH_PRIVATE_KEY: "${SSH_DEPLOY_KEY}"
-      - PROJECT1_SOME_CUSTOM_STRING_ENV_VAR: "some-custom-string-value"
-      - PROJECT1_SOME_CUSTOM_BOOLEAN_ENV_VAR: true
-      - PROJECT1_SOME_TOKEN: "${PROJECT1_SECRET_TOKEN}"
+      - ROPSTEN_URL: "https://eth-sepolia.g.alchemy.com/v2/9aacee3e-7c04-4978-8f93-63198c0fbfef"
+      - PRIVATE_KEY: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+      - POLYGON_URL: "https://polygon-mainnet.g.alchemy.com/v2/9aacee3e-7c04-4978-8f93-63198c0fbfef"
+      - FANTOM_URL: "https://rpc.testnet.fantom.network/"
+      - AVAX_TEST_URL: "https://api.avax-test.network/ext/bc/C/rpc"
+      - ZKTEST_URL: "https://rpc.testnet.zkevm.polygontest.xyz"
+      - FTMTTEST_URL: "https://rpc.testnet.fantom.network/"
+      - FUJI_URL: "https://api.avax-test.network/ext/bc/C/rpc"
+      - MUMBAI_URL: "https://rpc-mumbai.maticvigil.com"
+      - DEPLOYER_ADDRESS: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      - NODE_ADDRESS: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
     tasks:
-      setup:
-        - npm config set //registry.example.com/:_authToken "${NPM_TOKEN}"
-        # - sudo apt-get install -y openssh-client
-        - mkdir -p ~/.ssh && echo "${SSH_PRIVATE_KEY}" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
-        # - eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_rsa
-        - git submodule update --init --recursive
       install-dependencies:
-        - npm install --force
-        - npx hardhat compile
+        - npm install
     config:
       evm:
         enabled: true
-        solc: "0.8.19"
         framework: "hardhat"
-        framework-version: "^2.22.8"
-        node-version: "16"
+        framework-version: "^2.12.0"
+        node-version: "20"
         package-manager: "npm"
-        package-manager-version: "^9.1.1"
-        skip-assembly: true
-        contracts-source-path: "./contracts/"
-        excluded-paths:
-          - "test/generated/"
-          - "contracts/._mock.sol"
-      solana:
-        enabled: true
-        excluded-paths:
-          - "solana/target/"
-          - "solana/deployments/"
-          - "solana/programs/"
-      compliance:
-        genius:
-          enabled: true
-          excluded-paths:
-            - "terraform/temp/"
-          compliance-contract-paths:
-            - ./contracts/BlacklistProtection.sol
-        mica:
-          enabled: true
-          excluded-paths:
-            - "terraform/temp/"
-          compliance-contract-paths:
-            - ./contracts/BlacklistProtection.sol
-        dora:
-          enabled: true
-          excluded-paths:
-            - "terraform/temp/"
-          compliance-contract-paths:
-            - ./contracts/BlacklistProtection.sol
-
-  # - path: "./contracts/evm2"
-  #   name: "evm2"
-  #   env-vars:
-  #     - GLOBAL_REGISTRY: "https://registry.example.com"
-  #     - NPM_TOKEN: "some-custom-string-value"
-  #     - SSH_PRIVATE_KEY: "${SSH_DEPLOY_KEY}"
-  #     - PROJECT2_SOME_CUSTOM_BOOLEAN_ENV_VAR: true
-  #     - PROJECT2_SOME_TOKEN: "${PROJECT2_SECRET_TOKEN}"
-  #   tasks:
-  #     setup:
-  #       - npm config set //registry.example.com/:_authToken "${NPM_TOKEN}"
-  #       # - sudo apt-get install -y openssh-client
-  #       - mkdir -p ~/.ssh && echo "${SSH_PRIVATE_KEY}" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
-  #       # - eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_rsa
-  #       - git submodule update --init --recursive
-  #     install-dependencies:
-  #       - npm install --force
-  #       - npx hardhat compile
-  #   config:
-  #     evm:
-  #       enabled: true
-  #       solc: "0.8.19"
-  #       framework: "hardhat"
-  #       framework-version: "^2.22.8"
-  #       node-version: "16"
-  #       package-manager: "npm"
-  #       package-manager-version: "^9.1.1"
-  #       skip-assembly: true
-  #       contracts-source-path: "./contracts/"
-  #       excluded-paths:
-  #         - "test/generated/"
-  #         - "contracts/._mock.sol"
-  #     solana:
-  #       enabled: true
-  #       excluded-paths:
-  #         - "solana/target/"
-  #         - "solana/deployments/"
-  #         - "solana/programs/"
-  #     compliance:
-  #       genius:
-  #         enabled: true
-  #         excluded-paths:
-  #           - "terraform/temp/"
-  #         compliance-contract-paths:
-  #           - ./contracts/BlacklistProtection.sol
-  #       mica:
-  #         enabled: true
-  #         excluded-paths:
-  #           - "terraform/temp/"
-  #         compliance-contract-paths:
-  #           - ./contracts/BlacklistProtection.sol
-  #       dora:
-  #         enabled: true
-  #         excluded-paths:
-  #           - "terraform/temp/"
-  #         compliance-contract-paths:
-  #           - ./contracts/BlacklistProtection.sol

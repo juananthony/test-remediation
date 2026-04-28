@@ -1,0 +1,22 @@
+config:
+  framework: "hardhat" 
+  framework_version: "^2.12.0" 
+  node_version: "20" 
+  package_manager: "npm"
+
+environment:
+  ROPSTEN_URL: "https://eth-sepolia.g.alchemy.com/v2/9aacee3e-7c04-4978-8f93-63198c0fbfef"
+  PRIVATE_KEY: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+  POLYGON_URL: "https://polygon-mainnet.g.alchemy.com/v2/9aacee3e-7c04-4978-8f93-63198c0fbfef"
+  FANTOM_URL: "https://rpc.testnet.fantom.network/"
+  AVAX_TEST_URL: "https://api.avax-test.network/ext/bc/C/rpc"
+  ZKTEST_URL: "https://rpc.testnet.zkevm.polygontest.xyz"
+  FTMTTEST_URL: "https://rpc.testnet.fantom.network/"
+  FUJI_URL: "https://api.avax-test.network/ext/bc/C/rpc"
+  MUMBAI_URL: "https://rpc-mumbai.maticvigil.com"
+  DEPLOYER_ADDRESS: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  NODE_ADDRESS: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+
+tasks:
+  install-dependencies:
+    - npm install
